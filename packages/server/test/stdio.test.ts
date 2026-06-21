@@ -1,0 +1,83 @@
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const repoRoot = resolve(import.meta.dirname, '../../..');
+
+async function createTempConfig() {
+  const tempDir = await mkdtemp(join(tmpdir(), 'mcp-platform-'));
+  const configPath = join(tempDir, `platform-${randomUUID()}.json`);
+  await writeFile(
+    configPath,
+    JSON.stringify(
+      {
+        platformName: 'Homgorn MCP Platform',
+        adapters: [
+          {
+            id: 'wordpress-main',
+            kind: 'wordpress',
+            label: 'WordPress Main',
+            siteUrl: 'https://example.com',
+            readonly: true,
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+    'utf8',
+  );
+  return configPath;
+}
+
+describe('stdio MCP server', () => {
+  it('lists platform and adapter tools from a temp config', async () => {
+    const configPath = await createTempConfig();
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: ['--import', 'tsx', resolve(repoRoot, 'packages/server/src/run-stdio.ts')],
+      cwd: repoRoot,
+      env: {
+        MCP_PLATFORM_CONFIG: configPath,
+      },
+      stderr: 'pipe',
+    });
+
+    const client = new Client({ name: 'mcp-platform-test', version: '0.1.0' });
+
+    try {
+      await client.connect(transport);
+      const tools = await client.listTools();
+      const toolNames = tools.tools.map((tool) => tool.name);
+
+      expect(toolNames).toContain('platform.list_targets');
+      expect(toolNames).toContain('wordpress.describe_site');
+
+      const platformResult = await client.callTool({ name: 'platform.list_targets' });
+      const platformContent = (platformResult as { content: Array<{ type: 'text'; text: string }> }).content;
+      const platformText = platformContent
+        .filter((item) => item.type === 'text')
+        .map((item) => item.text)
+        .join('\n');
+
+      expect(platformText).toContain('wordpress-main');
+      expect(platformText).toContain('wordpress');
+
+      const wordpressResult = await client.callTool({ name: 'wordpress.describe_site' });
+      const wordpressContent = (wordpressResult as { content: Array<{ type: 'text'; text: string }> }).content;
+      const wordpressText = wordpressContent
+        .filter((item) => item.type === 'text')
+        .map((item) => item.text)
+        .join('\n');
+
+      expect(wordpressText).toContain('https://example.com');
+    } finally {
+      await client.close();
+      await transport.close();
+    }
+  }, 15000);
+});

@@ -1,0 +1,34 @@
+{
+  "platformName": "Homgorn MCP Platform",
+  "defaultTransport": "stdio",
+  "policy": {
+    "readOnlyByDefault": true,
+    "allowWrites": false
+  },
+  "adapters": [
+    {
+      "id": "wordpress-main",
+      "kind": "wordpress",
+      "label": "WordPress Main",
+      "siteUrl": "https://example.com",
+      "readonly": true
+    },
+    {
+      "id": "github-oss",
+      "kind": "github",
+      "label": "GitHub OSS",
+      "repository": "homgorn/overkwork-oss",
+      "readonly": true
+    },
+    {
+      "id": "filesystem-local",
+      "kind": "filesystem",
+      "label": "Local Workspace",
+      "roots": [
+        "D:\\\\ЗАКАЗЧИКИ\\\\кворк",
+        "D:\\\\ЗАКАЗЧИКИ\\\\mcp-platform"
+      ]
+    }
+  ]
+}
+
