@@ -31,6 +31,11 @@
 - `packages/server/src/config.ts` - platform config loader
 - `packages/server/src/server.ts` - MCP server factory
 - `packages/server/src/stdio.ts` - stdio runtime helper
+- `packages/server/src/http.ts` - streamable HTTP runtime helper
 - `packages/server/src/run-stdio.ts` - stdio entrypoint
+- `packages/server/src/run-http.ts` - HTTP entrypoint
 - `packages/server/src/index.ts` - server exports
 - `packages/server/test/stdio.test.ts` - stdio integration test
+- `packages/server/test/http.test.ts` - streamable HTTP integration test
+- `packages/adapters/filesystem/src/index.ts` - filesystem inspection helpers
+- `packages/adapters/filesystem/test/inspect.test.ts` - filesystem inspection test

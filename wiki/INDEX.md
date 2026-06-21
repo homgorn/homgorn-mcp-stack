@@ -23,8 +23,13 @@
 - `packages/server/src/config.ts`
 - `packages/server/src/server.ts`
 - `packages/server/src/stdio.ts`
+- `packages/server/src/http.ts`
 - `packages/server/src/run-stdio.ts`
+- `packages/server/src/run-http.ts`
 - `packages/server/test/stdio.test.ts`
+- `packages/server/test/http.test.ts`
+- `packages/adapters/filesystem/src/index.ts`
+- `packages/adapters/filesystem/test/inspect.test.ts`
 
 ## Planned indexes
 

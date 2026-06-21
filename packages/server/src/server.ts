@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { PlatformAdapterConfig, PlatformConfig, AdapterKind } from '../../core/src/manifest.js';
 import { buildPlatformManifest } from '../../core/src/manifest.js';
+import { formatFilesystemTargetInspection, inspectFilesystemTargets } from '../../adapters/filesystem/src/index.js';
 
 const adapterToolNames: Record<AdapterKind, string> = {
   wordpress: 'wordpress.describe_site',
@@ -75,6 +76,24 @@ export function createPlatformServer(config: PlatformConfig) {
   );
 
   for (const kind of uniqueKinds(config.adapters)) {
+    if (kind === 'filesystem') {
+      server.registerTool(
+        adapterToolNames[kind],
+        {
+          description: adapterToolDescriptions[kind],
+        },
+        async () => ({
+          content: [
+            {
+              type: 'text',
+              text: formatFilesystemTargetInspection(await inspectFilesystemTargets(config.adapters.filter((adapter) => adapter.kind === 'filesystem'))),
+            },
+          ],
+        }),
+      );
+      continue;
+    }
+
     server.registerTool(
       adapterToolNames[kind],
       {
@@ -118,4 +137,3 @@ export function createPlatformServer(config: PlatformConfig) {
 
   return server;
 }
-
