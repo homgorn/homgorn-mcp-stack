@@ -8,13 +8,13 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { runStreamableHttpServer } from '../src/http.js';
 
 async function createTempConfig() {
-  const tempDir = await mkdtemp(join(tmpdir(), 'mcp-platform-http-'));
+  const tempDir = await mkdtemp(join(tmpdir(), 'homgorn-mcp-stack-http-'));
   const configPath = join(tempDir, `platform-${randomUUID()}.json`);
   await writeFile(
     configPath,
     JSON.stringify(
       {
-        platformName: 'Homgorn MCP Platform',
+        platformName: 'Homgorn MCP Stack',
         adapters: [
           {
             id: 'wordpress-main',
@@ -27,7 +27,7 @@ async function createTempConfig() {
             id: 'filesystem-local',
             kind: 'filesystem',
             label: 'Local Workspace',
-            roots: ['D:\\\\ЗАКАЗЧИКИ\\\\кворк'],
+            roots: ['C:\\\\workspace\\\\kwork'],
           },
         ],
       },
@@ -49,7 +49,7 @@ describe('streamable HTTP MCP server', () => {
         port: 0,
       });
 
-      const client = new Client({ name: 'mcp-platform-test', version: '0.1.0' });
+      const client = new Client({ name: 'homgorn-mcp-stack-test', version: '0.1.0' });
       const transport = new StreamableHTTPClientTransport(new URL(running.url), {
         requestInit: {
           headers: {
@@ -72,7 +72,7 @@ describe('streamable HTTP MCP server', () => {
           .map((item) => item.text)
           .join('\n');
 
-        expect(resourceText).toContain('Homgorn MCP Platform');
+        expect(resourceText).toContain('Homgorn MCP Stack');
         expect(resourceText).toContain('platform.list_targets');
       } finally {
         await client.close();

@@ -1,25 +1,87 @@
-# mcp-platform
+# Homgorn MCP Stack
 
-Open-source MCP platform for local-first automation, read-only discovery, and adapter-based expansion.
+Локальный open-source **Model Context Protocol (MCP) stack** для Kwork, WordPress, GitHub, filesystem-инвентаризации и read-only automation.
 
-## What lives here
+Репозиторий собран как рабочая база для:
+- индексации правил, страниц и структур;
+- read-only мониторинга Kwork и конкурентов;
+- подготовки кворков, FAQ, портфолио и SEO-контента;
+- дальнейшего подключения WordPress, WooCommerce, GitHub, Telegram и browser-automation;
+- локального хранения wiki, research, runbooks и экспортов в Markdown, JSON и CSV.
 
-- `packages/core` - config, manifest, registry, and policy primitives
-- `packages/server` - MCP server runtime and transport wiring
-- `packages/adapters/filesystem` - read-only local root inspection
-- `packages/adapters/*` - workspace adapters for WordPress, GitHub, filesystem, and Playwright
-- `docs/` - architecture, roadmap, and implementation plans
-- `wiki/` - durable local memory, indexes, and research notes
+## Что уже есть
 
-## Run
+- typed config и manifest layer
+- stdio MCP transport
+- stateful Streamable HTTP MCP transport
+- filesystem adapter для read-only root inspection
+- durable wiki и file index
+- tests для core, server, HTTP и filesystem
 
-- `npm run dev:stdio`
-- `npm run dev:http`
-- `npm test`
-- `npm run typecheck`
+## Почему это не просто "ещё один MCP сервер"
 
-## Safety rules
+Этот репозиторий держит отдельно:
 
-- Default to read-only behavior.
-- Do not add write actions until they are explicit, tested, and gated.
-- Keep local indexes current so the repo can be resumed without context loss.
+- `core` - типы, manifest и policy primitives
+- `server` - MCP runtime и transports
+- `adapters` - доменные read-only пакеты
+- `docs` - архитектура и roadmap
+- `wiki` - живая проектная память и индексы
+
+Такой слой легче расширять без спагетти-кода. WordPress и WooCommerce логично жить как отдельный сайт-пакет, GitHub - как read-only inventory pack, а Telegram - как уведомления и handoff-канал.
+
+## Быстрый старт
+
+```powershell
+npm install
+npm test
+npm run typecheck
+npm run dev:stdio
+npm run dev:http
+```
+
+## Конфиг
+
+Смотри [config/example.platform.json](config/example.platform.json). Это шаблон для локальной машины, без cookies, паролей и session storage.
+
+## Wiki
+
+- [wiki/INDEX.md](wiki/INDEX.md) - центральный индекс
+- [wiki/ROADMAP.md](wiki/ROADMAP.md) - короткая дорожная карта
+- [wiki/TODO.md](wiki/TODO.md) - ближайшие задачи
+- [wiki/PROJECT_MEMORY.md](wiki/PROJECT_MEMORY.md) - принятые решения
+- [wiki/RESEARCH.md](wiki/RESEARCH.md) - research log
+- [wiki/FILE_INDEX.md](wiki/FILE_INDEX.md) - карта файлов
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md)
+- [docs/roadmap.md](docs/roadmap.md)
+- [docs/superpowers/plans/2026-06-21-mcp-platform-baseline.md](docs/superpowers/plans/2026-06-21-mcp-platform-baseline.md)
+
+## Safety
+
+- Read-only first.
+- No secret collection.
+- No writes to external services without explicit confirmation.
+- Keep local evidence, indexes and exports current so the stack can be resumed without context loss.
+
+## English
+
+**Homgorn MCP Stack** is a local-first open-source **Model Context Protocol (MCP) platform** for Kwork support, WordPress and WooCommerce workflows, GitHub inventory, filesystem inspection, and read-only automation.
+
+It is designed as a small core with adapter packs around it:
+
+- `core` for config and manifest primitives
+- `server` for MCP transports and runtime wiring
+- `adapters` for read-only integrations
+- `docs` and `wiki` for durable project memory
+
+Current focus:
+
+- Kwork site and competitor research
+- content drafts and portfolio indexing
+- SEO-ready exports for WordPress import
+- future WordPress, WooCommerce, GitHub, and Telegram packs
+
+The default operating mode is safe and read-only. Any action that could change account state should stay gated behind explicit confirmation.

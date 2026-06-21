@@ -2,7 +2,8 @@
 
 ## Root
 
-- `README.md` - project overview and safety notes
+- `README.md` - project overview and bilingual onboarding
+- `LICENSE` - MIT license for the open-source stack
 - `package.json` - workspace and scripts
 - `package-lock.json` - locked dependency graph
 - `tsconfig.json` - TypeScript compiler settings
@@ -10,18 +11,20 @@
 
 ## Config
 
-- `config/example.platform.json` - example platform config
+- `config/example.platform.json` - sanitized example platform config
 
 ## Docs
 
 - `docs/architecture.md` - runtime and layer boundaries
 - `docs/roadmap.md` - delivery phases
-- `docs/superpowers/plans/2026-06-21-mcp-platform-baseline.md` - execution plan
+- `docs/superpowers/plans/2026-06-21-mcp-platform-baseline.md` - historical execution plan
 
 ## Wiki
 
 - `wiki/PROJECT_MEMORY.md` - active assumptions
 - `wiki/RESEARCH.md` - research notes
+- `wiki/ROADMAP.md` - short roadmap
+- `wiki/TODO.md` - near-term checklist
 
 ## Packages
 

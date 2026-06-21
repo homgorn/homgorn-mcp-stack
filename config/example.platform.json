@@ -1,5 +1,5 @@
 {
-  "platformName": "Homgorn MCP Platform",
+  "platformName": "Homgorn MCP Stack",
   "defaultTransport": "stdio",
   "policy": {
     "readOnlyByDefault": true,
@@ -25,10 +25,9 @@
       "kind": "filesystem",
       "label": "Local Workspace",
       "roots": [
-        "D:\\\\ЗАКАЗЧИКИ\\\\кворк",
-        "D:\\\\ЗАКАЗЧИКИ\\\\mcp-platform"
+        "C:\\\\workspace\\\\kwork",
+        "C:\\\\workspace\\\\homgorn-mcp-stack"
       ]
     }
   ]
 }
-

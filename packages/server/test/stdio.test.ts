@@ -9,13 +9,13 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 const repoRoot = resolve(import.meta.dirname, '../../..');
 
 async function createTempConfig() {
-  const tempDir = await mkdtemp(join(tmpdir(), 'mcp-platform-'));
+  const tempDir = await mkdtemp(join(tmpdir(), 'homgorn-mcp-stack-'));
   const configPath = join(tempDir, `platform-${randomUUID()}.json`);
   await writeFile(
     configPath,
     JSON.stringify(
       {
-        platformName: 'Homgorn MCP Platform',
+        platformName: 'Homgorn MCP Stack',
         adapters: [
           {
             id: 'wordpress-main',
@@ -47,7 +47,7 @@ describe('stdio MCP server', () => {
       stderr: 'pipe',
     });
 
-    const client = new Client({ name: 'mcp-platform-test', version: '0.1.0' });
+    const client = new Client({ name: 'homgorn-mcp-stack-test', version: '0.1.0' });
 
     try {
       await client.connect(transport);

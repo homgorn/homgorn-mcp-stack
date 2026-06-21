@@ -6,24 +6,30 @@
 - config model
 - manifest generation
 - stdio MCP server
+- stateful Streamable HTTP transport
+- filesystem adapter pack
 - local tests
+- wiki/index cleanup
 
 ## Phase 2
 
-- streamable HTTP transport
 - WordPress adapter pack
 - GitHub adapter pack
-- filesystem adapter pack
+- Markdown, JSON, and CSV exporters
+- read-only competitor snapshots
+- Telegram notifications
+
+## Phase 3
+
+- WooCommerce-specific workflows under the WordPress layer
+- Playwright read-only browser pack
+- scheduled monitoring and alerts
+- registry publishing flow
+- import pipelines for WordPress and portfolio data
 
 ## Notes
 
 - Streamable HTTP is implemented as a stateful transport with session IDs.
 - The transport must stay alive across requests; stateless mode is only safe for one-off handlers.
-- The filesystem adapter pack is now implemented and used by the server for read-only root inspection.
-
-## Phase 3
-
-- Playwright adapter pack
-- indexing and export jobs
-- notifications
-- registry publishing flow
+- The filesystem adapter pack is implemented and used by the server for read-only root inspection.
+- WooCommerce is best treated as a commerce-focused extension of the WordPress layer unless a separate boundary becomes necessary.

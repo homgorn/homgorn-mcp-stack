@@ -2,14 +2,16 @@
 
 ## Current sections
 
-- `PROJECT_MEMORY.md` - durable running notes
+- `PROJECT_MEMORY.md` - durable running notes and decisions
 - `RESEARCH.md` - research log and source summary
 - `FILE_INDEX.md` - repository map
 - `ROADMAP.md` - live work breakdown
+- `TODO.md` - near-term checklist
 
 ## Live files
 
 - `README.md`
+- `LICENSE`
 - `package.json`
 - `package-lock.json`
 - `tsconfig.json`
@@ -37,3 +39,4 @@
 - transport matrix
 - command index
 - test index
+- export index

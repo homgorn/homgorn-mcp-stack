@@ -12,7 +12,7 @@ async function main() {
     path,
   });
 
-  console.log(`[mcp-platform] streamable HTTP server listening at ${running.url}`);
+  console.log(`[homgorn-mcp-stack] streamable HTTP server listening at ${running.url}`);
 
   const shutdown = async () => {
     await running.stop();
@@ -24,7 +24,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error('[mcp-platform] HTTP server failed:', error);
+  console.error('[homgorn-mcp-stack] HTTP server failed:', error);
   process.exit(1);
 });
-

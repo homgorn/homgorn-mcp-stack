@@ -1,7 +1,6 @@
 {
-  "name": "@homgorn/mcp-platform-core",
+  "name": "@homgorn/mcp-stack-core",
   "version": "0.1.0",
   "private": true,
   "type": "module"
 }
-
