@@ -36,6 +36,13 @@ async function createTempConfig() {
               repository: 'homgorn/overkwork-oss',
               readonly: true,
             },
+            {
+              id: 'woocommerce-main',
+              kind: 'woocommerce',
+              label: 'WooCommerce Main',
+              siteUrl: 'https://example.com/shop',
+              readonly: true,
+            },
           ],
         },
         null,
@@ -73,6 +80,7 @@ describe('streamable HTTP MCP server', () => {
         expect(toolNames).toContain('platform.list_targets');
         expect(toolNames).toContain('filesystem.list_roots');
         expect(toolNames).toContain('github.describe_repo');
+        expect(toolNames).toContain('woocommerce.describe_store');
 
         const resource = await client.readResource({ uri: 'mcp://platform/blueprint' });
         const resourceText = resource.contents
@@ -83,6 +91,39 @@ describe('streamable HTTP MCP server', () => {
         expect(resourceText).toContain('Homgorn MCP Stack');
         expect(resourceText).toContain('platform.list_targets');
 
+        const safetyResource = await client.readResource({ uri: 'mcp://platform/safety' });
+        const safetyText = safetyResource.contents
+          .filter((item) => 'text' in item)
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(safetyText).toContain('readOnlyByDefault');
+
+        const styleResource = await client.readResource({ uri: 'mcp://platform/style' });
+        const styleText = styleResource.contents
+          .filter((item) => 'text' in item)
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(styleText).toContain('forbiddenPatterns');
+
+        const exportResource = await client.readResource({ uri: 'mcp://platform/exports' });
+        const exportText = exportResource.contents
+          .filter((item) => 'text' in item)
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(exportText).toContain('wordpressImport');
+
+        const telegramResult = await client.callTool({ name: 'telegram.preview_notification' });
+        const telegramContent = (telegramResult as { content: Array<{ type: 'text'; text: string }> }).content;
+        const telegramText = telegramContent
+          .filter((item) => item.type === 'text')
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(telegramText).toContain('Telegram');
+
         const githubResult = await client.callTool({ name: 'github.describe_repo' });
         const githubContent = (githubResult as { content: Array<{ type: 'text'; text: string }> }).content;
         const githubText = githubContent
@@ -91,6 +132,15 @@ describe('streamable HTTP MCP server', () => {
           .join('\n');
 
         expect(githubText).toContain('api.github.com/repos/homgorn/overkwork-oss');
+
+        const wooResult = await client.callTool({ name: 'woocommerce.describe_store' });
+        const wooContent = (wooResult as { content: Array<{ type: string; text: string }> }).content;
+        const wooText = wooContent
+          .filter((item) => item.type === 'text')
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(wooText).toContain('woocommerce-main');
       } finally {
         await client.close();
         await transport.close();

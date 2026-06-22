@@ -46,3 +46,17 @@
 - `packages/adapters/wordpress/test/inspect.test.ts` - WordPress inspection test
 - `packages/adapters/github/src/index.ts` - GitHub inspection helpers
 - `packages/adapters/github/test/inspect.test.ts` - GitHub inspection test
+- `packages/adapters/woocommerce/src/index.ts` - WooCommerce inspection helpers
+- `packages/adapters/woocommerce/test/inspect.test.ts` - WooCommerce inspection test
+- `packages/safety/src/index.ts` - read-only policy helpers
+- `packages/safety/test/policy.test.ts` - safety policy test
+- `packages/evidence/src/index.ts` - evidence record helpers
+- `packages/evidence/test/index.test.ts` - evidence schema test
+- `packages/snapshots/src/index.ts` - snapshot bundle helpers
+- `packages/snapshots/test/index.test.ts` - snapshot bundle test
+- `packages/exporters/src/index.ts` - markdown/json/csv import exporters
+- `packages/exporters/test/index.test.ts` - exporters test
+- `packages/style/src/index.ts` - style guide helpers
+- `packages/style/test/index.test.ts` - style guide test
+- `packages/telegram/src/index.ts` - Telegram planning helpers
+- `packages/telegram/test/index.test.ts` - Telegram planning test

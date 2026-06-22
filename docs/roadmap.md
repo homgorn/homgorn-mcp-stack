@@ -15,13 +15,17 @@
 
 - WordPress adapter pack
 - GitHub adapter pack
+- WooCommerce adapter pack
+- safety layer and confirmation gates
+- evidence layer for URL, DOM, screenshots, and selectors
+- snapshots layer for competitors, portfolio, and prices
 - Markdown, JSON, and CSV exporters
-- read-only competitor snapshots
+- WordPress import bundle exporter
+- style layer for human-readable drafts
 - Telegram notifications
 
 ## Phase 3
 
-- WooCommerce-specific workflows under the WordPress layer
 - Playwright read-only browser pack
 - scheduled monitoring and alerts
 - registry publishing flow
@@ -32,5 +36,5 @@
 - Streamable HTTP is implemented as a stateful transport with session IDs.
 - The transport must stay alive across requests; stateless mode is only safe for one-off handlers.
 - The filesystem adapter pack is implemented and used by the server for read-only root inspection.
-- The WordPress and GitHub packs are implemented as read-only inspectors with optional live probing behind an explicit runtime flag.
-- WooCommerce is best treated as a commerce-focused extension of the WordPress layer unless a separate boundary becomes necessary.
+- The WordPress, WooCommerce, and GitHub packs are implemented as read-only inspectors with optional live probing behind an explicit runtime flag.
+- Safety, evidence, snapshots, exporters, style, and Telegram planning layers are implemented as pure helpers and server resources.

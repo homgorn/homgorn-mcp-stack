@@ -31,6 +31,13 @@ async function createTempConfig() {
               repository: 'homgorn/overkwork-oss',
               readonly: true,
             },
+            {
+              id: 'woocommerce-main',
+              kind: 'woocommerce',
+              label: 'WooCommerce Main',
+              siteUrl: 'https://example.com/shop',
+              readonly: true,
+            },
           ],
         },
         null,
@@ -64,6 +71,7 @@ describe('stdio MCP server', () => {
       expect(toolNames).toContain('platform.list_targets');
       expect(toolNames).toContain('wordpress.describe_site');
       expect(toolNames).toContain('github.describe_repo');
+      expect(toolNames).toContain('woocommerce.describe_store');
 
       const platformResult = await client.callTool({ name: 'platform.list_targets' });
       const platformContent = (platformResult as { content: Array<{ type: 'text'; text: string }> }).content;
@@ -76,6 +84,8 @@ describe('stdio MCP server', () => {
       expect(platformText).toContain('wordpress');
       expect(platformText).toContain('github-oss');
       expect(platformText).toContain('github');
+      expect(platformText).toContain('woocommerce-main');
+      expect(platformText).toContain('woocommerce');
 
       const wordpressResult = await client.callTool({ name: 'wordpress.describe_site' });
       const wordpressContent = (wordpressResult as { content: Array<{ type: 'text'; text: string }> }).content;
@@ -95,6 +105,16 @@ describe('stdio MCP server', () => {
 
       expect(githubText).toContain('homgorn/overkwork-oss');
       expect(githubText).toContain('https://api.github.com/repos/homgorn/overkwork-oss');
+
+      const wooResult = await client.callTool({ name: 'woocommerce.describe_store' });
+      const wooContent = (wooResult as { content: Array<{ type: string; text: string }> }).content;
+      const wooText = wooContent
+        .filter((item) => item.type === 'text')
+        .map((item) => item.text)
+        .join('\n');
+
+      expect(wooText).toContain('woocommerce-main');
+      expect(wooText).toContain('wp-json/wc/store');
     } finally {
       await client.close();
       await transport.close();

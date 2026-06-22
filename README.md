@@ -1,12 +1,12 @@
 # Homgorn MCP Stack
 
-Локальный open-source **Model Context Protocol (MCP) stack** для Kwork, WordPress, GitHub, filesystem-инвентаризации и read-only automation.
+Локальный open-source **Model Context Protocol (MCP) stack** для Kwork, WordPress, WooCommerce, GitHub, filesystem-инвентаризации, snapshots, evidence и read-only automation.
 
 Репозиторий собран как рабочая база для:
 - индексации правил, страниц и структур;
 - read-only мониторинга Kwork и конкурентов;
 - подготовки кворков, FAQ, портфолио и SEO-контента;
-- дальнейшего подключения WordPress, WooCommerce, GitHub, Telegram и browser-automation;
+- дальнейшего подключения Playwright browser-automation, scheduled monitoring и explicit write workflows;
 - локального хранения wiki, research, runbooks и экспортов в Markdown, JSON и CSV.
 
 ## Что уже есть
@@ -16,9 +16,16 @@
 - stateful Streamable HTTP MCP transport
 - filesystem adapter for read-only root inspection
 - WordPress adapter pack for read-only site inventory
+- WooCommerce adapter pack for read-only store inventory
 - GitHub adapter pack for read-only repository inventory
+- safety layer with read-only defaults and confirmation gates
+- evidence layer for URL, DOM, screenshot, and selector records
+- snapshots layer for competitor, portfolio, and price snapshots
+- exporters for Markdown, JSON, CSV, and WordPress import bundles
+- style layer for human-readable response guidance
+- Telegram notifier preview layer
 - durable wiki and file index
-- tests for core, server, HTTP, filesystem, WordPress and GitHub
+- tests for core, server, HTTP, filesystem, WordPress, WooCommerce, GitHub, safety, evidence, snapshots, exporters, style, and telegram
 
 ## Почему это не просто "ещё один MCP сервер"
 
@@ -30,13 +37,20 @@
 - `docs` - архитектура и roadmap
 - `wiki` - живая проектная память и индексы
 
-Такой слой легче расширять без спагетти-кода. WordPress и WooCommerce логично жить как отдельный сайт-пакет, GitHub - как read-only inventory pack, а Telegram - как уведомления и handoff-канал.
+Такой слой легче расширять без спагетти-кода. WordPress и WooCommerce логично жить как отдельный сайт-пакет, GitHub - как read-only inventory pack, evidence/snapshots/exporters работают как исследовательский контур, а Telegram - как уведомления и handoff-канал.
 
 ## Current packs
 
 - `filesystem` for local root inspection
 - `wordpress` for site inventory and REST index discovery
+- `woocommerce` for store inventory and public API discovery
 - `github` for repository inventory and API normalization
+- `safety` for read-only defaults and write gates
+- `evidence` for URL, DOM, screenshot, and selector records
+- `snapshots` for competitor, portfolio, and price captures
+- `exporters` for Markdown, JSON, CSV, and WordPress import bundles
+- `style` for human response guidance
+- `telegram` for notification planning and previewing
 
 ## Быстрый старт
 
@@ -90,6 +104,6 @@ Current focus:
 - Kwork site and competitor research
 - content drafts and portfolio indexing
 - SEO-ready exports for WordPress import
-- future WordPress, WooCommerce, GitHub, and Telegram packs
+- future Playwright browser capture, scheduled monitoring, and explicit write workflows
 
 The default operating mode is safe and read-only. Any action that could change account state should stay gated behind explicit confirmation.

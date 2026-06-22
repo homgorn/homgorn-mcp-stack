@@ -3,7 +3,38 @@
   "defaultTransport": "stdio",
   "policy": {
     "readOnlyByDefault": true,
-    "allowWrites": false
+    "allowWrites": false,
+    "requireConfirmationForWrites": true
+  },
+  "style": {
+    "language": "ru",
+    "tone": "direct, factual, concise",
+    "principles": [
+      "lead with the answer",
+      "avoid fluff",
+      "keep the user safe from account risk"
+    ]
+  },
+  "telegram": {
+    "enabled": false
+  },
+  "evidence": {
+    "root": "D:\\\\ЗАКАЗЧИКИ\\\\mcp-platform\\\\evidence",
+    "includeDom": true,
+    "includeScreenshots": true,
+    "includeSelectors": true
+  },
+  "snapshots": {
+    "root": "D:\\\\ЗАКАЗЧИКИ\\\\mcp-platform\\\\snapshots",
+    "formats": ["md", "json", "csv"]
+  },
+  "exporters": {
+    "root": "D:\\\\ЗАКАЗЧИКИ\\\\mcp-platform\\\\exports",
+    "wordpressImportFormat": "bundle-json"
+  },
+  "woocommerce": {
+    "enabled": true,
+    "probeStoreApi": false
   },
   "adapters": [
     {
@@ -18,6 +49,13 @@
       "kind": "github",
       "label": "GitHub OSS",
       "repository": "homgorn/overkwork-oss",
+      "readonly": true
+    },
+    {
+      "id": "woocommerce-main",
+      "kind": "woocommerce",
+      "label": "WooCommerce Main",
+      "siteUrl": "https://example.com/shop",
       "readonly": true
     },
     {

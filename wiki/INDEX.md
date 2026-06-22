@@ -36,6 +36,20 @@
 - `packages/adapters/wordpress/test/inspect.test.ts`
 - `packages/adapters/github/src/index.ts`
 - `packages/adapters/github/test/inspect.test.ts`
+- `packages/adapters/woocommerce/src/index.ts`
+- `packages/adapters/woocommerce/test/inspect.test.ts`
+- `packages/safety/src/index.ts`
+- `packages/safety/test/policy.test.ts`
+- `packages/evidence/src/index.ts`
+- `packages/evidence/test/index.test.ts`
+- `packages/snapshots/src/index.ts`
+- `packages/snapshots/test/index.test.ts`
+- `packages/exporters/src/index.ts`
+- `packages/exporters/test/index.test.ts`
+- `packages/style/src/index.ts`
+- `packages/style/test/index.test.ts`
+- `packages/telegram/src/index.ts`
+- `packages/telegram/test/index.test.ts`
 
 ## Planned indexes
 

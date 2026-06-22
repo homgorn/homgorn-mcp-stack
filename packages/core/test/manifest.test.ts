@@ -20,6 +20,13 @@ describe('buildPlatformManifest', () => {
           repository: 'homgorn/overkwork-oss',
           readonly: true,
         },
+        {
+          id: 'woocommerce-main',
+          kind: 'woocommerce',
+          label: 'WooCommerce Main',
+          siteUrl: 'https://example.com/shop',
+          readonly: true,
+        },
       ],
     });
 
@@ -27,5 +34,6 @@ describe('buildPlatformManifest', () => {
     expect(manifest.tools.map((tool) => tool.name)).toContain('platform.list_targets');
     expect(manifest.tools.map((tool) => tool.name)).toContain('wordpress.describe_site');
     expect(manifest.tools.map((tool) => tool.name)).toContain('github.describe_repo');
+    expect(manifest.tools.map((tool) => tool.name)).toContain('woocommerce.describe_store');
   });
 });

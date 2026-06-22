@@ -8,13 +8,11 @@
 
 ## Next
 
-- Markdown, JSON, and CSV exporters
-- read-only competitor snapshots
-- Telegram notifications
+- Playwright read-only browser pack
+- scheduled monitoring and alerts
+- registry publishing flow
+- import pipelines for WordPress and portfolio data
 
 ## Later
 
-- WooCommerce-specific workflows under the WordPress layer
-- Playwright read-only browser pack
-- scheduled monitoring and alerts
-- import pipelines for WordPress and portfolio data
+- WooCommerce-specific workflows under the WordPress layer if public API coverage proves insufficient

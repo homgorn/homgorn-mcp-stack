@@ -14,4 +14,11 @@
 - The repository is published under the `homgorn-mcp-stack` name, with the old `mcp-platform` naming retained only where it is historical or internal.
 - The WordPress adapter can normalize `siteUrl` into `wp-json/` and optionally probe the public REST index when probing is explicitly enabled.
 - The GitHub adapter can normalize `owner/repo` references into the GitHub REST API URL and optionally probe public repository metadata when probing is explicitly enabled.
+- The WooCommerce adapter can normalize `siteUrl` into WordPress and WooCommerce REST endpoints and optionally probe the public store and REST API roots when probing is explicitly enabled.
+- The safety layer defaults to read-only and requires confirmation for any write-capable action plan.
+- The evidence layer models URL, DOM, screenshot, and selector artifacts as first-class records.
+- The snapshots layer keeps competitor, portfolio, and price records separate from exporters.
+- The exporters layer can render Markdown, JSON, CSV, and WordPress import bundles without mutating source snapshots.
+- The style layer keeps response guidance explicit, concise, and human-readable.
+- The Telegram layer currently plans and previews notifications before any send step.
 - A separate `wiki/` directory is still the right place to keep durable stack memory instead of relying on transient chat context.
