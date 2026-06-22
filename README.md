@@ -11,12 +11,14 @@
 
 ## Что уже есть
 
-- typed config и manifest layer
+- typed config and manifest layer
 - stdio MCP transport
 - stateful Streamable HTTP MCP transport
-- filesystem adapter для read-only root inspection
-- durable wiki и file index
-- tests для core, server, HTTP и filesystem
+- filesystem adapter for read-only root inspection
+- WordPress adapter pack for read-only site inventory
+- GitHub adapter pack for read-only repository inventory
+- durable wiki and file index
+- tests for core, server, HTTP, filesystem, WordPress and GitHub
 
 ## Почему это не просто "ещё один MCP сервер"
 
@@ -29,6 +31,12 @@
 - `wiki` - живая проектная память и индексы
 
 Такой слой легче расширять без спагетти-кода. WordPress и WooCommerce логично жить как отдельный сайт-пакет, GitHub - как read-only inventory pack, а Telegram - как уведомления и handoff-канал.
+
+## Current packs
+
+- `filesystem` for local root inspection
+- `wordpress` for site inventory and REST index discovery
+- `github` for repository inventory and API normalization
 
 ## Быстрый старт
 

@@ -8,7 +8,7 @@ Homgorn MCP Stack is split into a compact core and a set of adapter packs.
 2. `server` - MCP runtime, stdio transport, and Streamable HTTP transport.
 3. `adapters` - read-only domain packs for filesystem, WordPress, GitHub, Playwright, and later WooCommerce-specific workflows when they need their own boundary.
 4. `docs` and `wiki` - durable memory, roadmap, file maps, research notes, and runbooks.
-5. `exporters` and `notifications` - future layers for Markdown/JSON/CSV output and Telegram delivery.
+5. `exporters` and `notifications` - future layers for Markdown, JSON, CSV output and Telegram delivery.
 
 ## Operating rules
 

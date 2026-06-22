@@ -32,4 +32,5 @@
 - Streamable HTTP is implemented as a stateful transport with session IDs.
 - The transport must stay alive across requests; stateless mode is only safe for one-off handlers.
 - The filesystem adapter pack is implemented and used by the server for read-only root inspection.
+- The WordPress and GitHub packs are implemented as read-only inspectors with optional live probing behind an explicit runtime flag.
 - WooCommerce is best treated as a commerce-focused extension of the WordPress layer unless a separate boundary becomes necessary.

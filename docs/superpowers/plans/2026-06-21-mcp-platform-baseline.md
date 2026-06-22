@@ -46,7 +46,7 @@ import { buildPlatformManifest } from '../src/manifest';
 describe('buildPlatformManifest', () => {
   it('adds the default platform tool and adapter descriptors', () => {
     const manifest = buildPlatformManifest({
-      platformName: 'Homgorn MCP Platform',
+      platformName: 'Homgorn MCP Stack',
       adapters: [
         {
           id: 'wordpress-main',
@@ -58,7 +58,7 @@ describe('buildPlatformManifest', () => {
       ],
     });
 
-    expect(manifest.name).toBe('Homgorn MCP Platform');
+    expect(manifest.name).toBe('Homgorn MCP Stack');
     expect(manifest.tools.map((tool) => tool.name)).toContain('platform.list_targets');
     expect(manifest.tools.map((tool) => tool.name)).toContain('wordpress.describe_site');
   });

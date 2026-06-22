@@ -5,7 +5,7 @@
 - `PROJECT_MEMORY.md` - durable running notes and decisions
 - `RESEARCH.md` - research log and source summary
 - `FILE_INDEX.md` - repository map
-- `ROADMAP.md` - live work breakdown
+- `ROADMAP.md` - short roadmap
 - `TODO.md` - near-term checklist
 
 ## Live files
@@ -32,6 +32,10 @@
 - `packages/server/test/http.test.ts`
 - `packages/adapters/filesystem/src/index.ts`
 - `packages/adapters/filesystem/test/inspect.test.ts`
+- `packages/adapters/wordpress/src/index.ts`
+- `packages/adapters/wordpress/test/inspect.test.ts`
+- `packages/adapters/github/src/index.ts`
+- `packages/adapters/github/test/inspect.test.ts`
 
 ## Planned indexes
 

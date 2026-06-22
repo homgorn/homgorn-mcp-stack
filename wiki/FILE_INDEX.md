@@ -42,3 +42,7 @@
 - `packages/server/test/http.test.ts` - streamable HTTP integration test
 - `packages/adapters/filesystem/src/index.ts` - filesystem inspection helpers
 - `packages/adapters/filesystem/test/inspect.test.ts` - filesystem inspection test
+- `packages/adapters/wordpress/src/index.ts` - WordPress inspection helpers
+- `packages/adapters/wordpress/test/inspect.test.ts` - WordPress inspection test
+- `packages/adapters/github/src/index.ts` - GitHub inspection helpers
+- `packages/adapters/github/test/inspect.test.ts` - GitHub inspection test

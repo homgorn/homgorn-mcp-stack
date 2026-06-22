@@ -12,7 +12,8 @@
 
 - Keep the repository publishable as `homgorn-mcp-stack`.
 - Keep a live file and docs index.
-- Add adapter packs one at a time, each with tests.
+- Keep adapter packs isolated and testable one by one.
 - Use stateful Streamable HTTP as the remote entrypoint.
 - Use the filesystem adapter as the first real index layer for local roots and project mirrors.
-- Add WordPress, GitHub, exporter, and Telegram layers next.
+- Keep WordPress and GitHub read-only inspectors available behind explicit runtime probing.
+- Add exporters and Telegram after the pack layer is stable.

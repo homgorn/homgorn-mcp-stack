@@ -6,10 +6,10 @@ import type { Request, Response } from 'express';
 import { createMcpExpressApp } from '@modelcontextprotocol/sdk/server/express.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import type { PlatformConfig } from '../../core/src/manifest.js';
-import { createPlatformServer } from './server.js';
+import { createPlatformServer, type PlatformServerRuntimeOptions } from './server.js';
 import { loadPlatformConfig } from './config.js';
 
-export interface StartStreamableHttpServerOptions {
+export interface StartStreamableHttpServerOptions extends PlatformServerRuntimeOptions {
   host?: string;
   port?: number;
   path?: string;
@@ -36,7 +36,7 @@ export async function startStreamableHttpServer(
   const host = options.host ?? '127.0.0.1';
   const path = options.path ?? '/mcp';
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() });
-  const serverApp = createPlatformServer(config);
+  const serverApp = createPlatformServer(config, options);
   const app = createMcpExpressApp({ host });
 
   app.use(express.json());

@@ -13,21 +13,28 @@ async function createTempConfig() {
   const configPath = join(tempDir, `platform-${randomUUID()}.json`);
   await writeFile(
     configPath,
-    JSON.stringify(
-      {
-        platformName: 'Homgorn MCP Stack',
-        adapters: [
-          {
+      JSON.stringify(
+        {
+          platformName: 'Homgorn MCP Stack',
+          adapters: [
+            {
             id: 'wordpress-main',
             kind: 'wordpress',
             label: 'WordPress Main',
-            siteUrl: 'https://example.com',
-            readonly: true,
-          },
-        ],
-      },
-      null,
-      2,
+              siteUrl: 'https://example.com',
+              readonly: true,
+            },
+            {
+              id: 'github-oss',
+              kind: 'github',
+              label: 'GitHub OSS',
+              repository: 'homgorn/overkwork-oss',
+              readonly: true,
+            },
+          ],
+        },
+        null,
+        2,
     ),
     'utf8',
   );
@@ -56,6 +63,7 @@ describe('stdio MCP server', () => {
 
       expect(toolNames).toContain('platform.list_targets');
       expect(toolNames).toContain('wordpress.describe_site');
+      expect(toolNames).toContain('github.describe_repo');
 
       const platformResult = await client.callTool({ name: 'platform.list_targets' });
       const platformContent = (platformResult as { content: Array<{ type: 'text'; text: string }> }).content;
@@ -66,6 +74,8 @@ describe('stdio MCP server', () => {
 
       expect(platformText).toContain('wordpress-main');
       expect(platformText).toContain('wordpress');
+      expect(platformText).toContain('github-oss');
+      expect(platformText).toContain('github');
 
       const wordpressResult = await client.callTool({ name: 'wordpress.describe_site' });
       const wordpressContent = (wordpressResult as { content: Array<{ type: 'text'; text: string }> }).content;
@@ -75,6 +85,16 @@ describe('stdio MCP server', () => {
         .join('\n');
 
       expect(wordpressText).toContain('https://example.com');
+
+      const githubResult = await client.callTool({ name: 'github.describe_repo' });
+      const githubContent = (githubResult as { content: Array<{ type: 'text'; text: string }> }).content;
+      const githubText = githubContent
+        .filter((item) => item.type === 'text')
+        .map((item) => item.text)
+        .join('\n');
+
+      expect(githubText).toContain('homgorn/overkwork-oss');
+      expect(githubText).toContain('https://api.github.com/repos/homgorn/overkwork-oss');
     } finally {
       await client.close();
       await transport.close();

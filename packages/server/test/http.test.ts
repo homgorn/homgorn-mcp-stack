@@ -13,26 +13,33 @@ async function createTempConfig() {
   await writeFile(
     configPath,
     JSON.stringify(
-      {
-        platformName: 'Homgorn MCP Stack',
-        adapters: [
-          {
-            id: 'wordpress-main',
+        {
+          platformName: 'Homgorn MCP Stack',
+          adapters: [
+            {
+              id: 'wordpress-main',
             kind: 'wordpress',
             label: 'WordPress Main',
             siteUrl: 'https://example.com',
             readonly: true,
           },
-          {
-            id: 'filesystem-local',
-            kind: 'filesystem',
-            label: 'Local Workspace',
-            roots: ['C:\\\\workspace\\\\kwork'],
-          },
-        ],
-      },
-      null,
-      2,
+            {
+              id: 'filesystem-local',
+              kind: 'filesystem',
+              label: 'Local Workspace',
+              roots: ['C:\\\\workspace\\\\kwork'],
+            },
+            {
+              id: 'github-oss',
+              kind: 'github',
+              label: 'GitHub OSS',
+              repository: 'homgorn/overkwork-oss',
+              readonly: true,
+            },
+          ],
+        },
+        null,
+        2,
     ),
     'utf8',
   );
@@ -65,6 +72,7 @@ describe('streamable HTTP MCP server', () => {
         const toolNames = tools.tools.map((tool) => tool.name);
         expect(toolNames).toContain('platform.list_targets');
         expect(toolNames).toContain('filesystem.list_roots');
+        expect(toolNames).toContain('github.describe_repo');
 
         const resource = await client.readResource({ uri: 'mcp://platform/blueprint' });
         const resourceText = resource.contents
@@ -74,6 +82,15 @@ describe('streamable HTTP MCP server', () => {
 
         expect(resourceText).toContain('Homgorn MCP Stack');
         expect(resourceText).toContain('platform.list_targets');
+
+        const githubResult = await client.callTool({ name: 'github.describe_repo' });
+        const githubContent = (githubResult as { content: Array<{ type: 'text'; text: string }> }).content;
+        const githubText = githubContent
+          .filter((item) => item.type === 'text')
+          .map((item) => item.text)
+          .join('\n');
+
+        expect(githubText).toContain('api.github.com/repos/homgorn/overkwork-oss');
       } finally {
         await client.close();
         await transport.close();

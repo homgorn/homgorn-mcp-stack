@@ -2,14 +2,12 @@
 
 ## Now
 
-- publish `homgorn-mcp-stack` to GitHub
+- keep `homgorn-mcp-stack` published and clean
 - keep the repository read-only by default
 - keep wiki, research, and file indexes current
 
 ## Next
 
-- WordPress adapter pack
-- GitHub adapter pack
 - Markdown, JSON, and CSV exporters
 - read-only competitor snapshots
 - Telegram notifications

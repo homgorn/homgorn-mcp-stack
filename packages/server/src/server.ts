@@ -1,7 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { PlatformAdapterConfig, PlatformConfig, AdapterKind } from '../../core/src/manifest.js';
 import { buildPlatformManifest } from '../../core/src/manifest.js';
+import { formatGitHubTargetInspection, inspectGitHubTargets } from '../../adapters/github/src/index.js';
 import { formatFilesystemTargetInspection, inspectFilesystemTargets } from '../../adapters/filesystem/src/index.js';
+import { formatWordPressTargetInspection, inspectWordPressTargets } from '../../adapters/wordpress/src/index.js';
 
 const adapterToolNames: Record<AdapterKind, string> = {
   wordpress: 'wordpress.describe_site',
@@ -46,8 +48,15 @@ function summarizeAdaptersByKind(config: PlatformConfig, kind: AdapterKind) {
     }));
 }
 
-export function createPlatformServer(config: PlatformConfig) {
+export interface PlatformServerRuntimeOptions {
+  remoteProbe?: boolean;
+  fetchImpl?: typeof fetch;
+}
+
+export function createPlatformServer(config: PlatformConfig, options: PlatformServerRuntimeOptions = {}) {
   const manifest = buildPlatformManifest(config);
+  const remoteProbe = options.remoteProbe ?? false;
+  const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   const server = new McpServer({
     name: manifest.name,
     version: '0.1.0',
@@ -87,6 +96,52 @@ export function createPlatformServer(config: PlatformConfig) {
             {
               type: 'text',
               text: formatFilesystemTargetInspection(await inspectFilesystemTargets(config.adapters.filter((adapter) => adapter.kind === 'filesystem'))),
+            },
+          ],
+        }),
+      );
+      continue;
+    }
+
+    if (kind === 'wordpress') {
+      server.registerTool(
+        adapterToolNames[kind],
+        {
+          description: adapterToolDescriptions[kind],
+        },
+        async () => ({
+          content: [
+            {
+              type: 'text',
+              text: formatWordPressTargetInspection(
+                await inspectWordPressTargets(config.adapters.filter((adapter) => adapter.kind === 'wordpress'), {
+                  probe: remoteProbe,
+                  fetchImpl: remoteProbe ? fetchImpl : undefined,
+                }),
+              ),
+            },
+          ],
+        }),
+      );
+      continue;
+    }
+
+    if (kind === 'github') {
+      server.registerTool(
+        adapterToolNames[kind],
+        {
+          description: adapterToolDescriptions[kind],
+        },
+        async () => ({
+          content: [
+            {
+              type: 'text',
+              text: formatGitHubTargetInspection(
+                await inspectGitHubTargets(config.adapters.filter((adapter) => adapter.kind === 'github'), {
+                  probe: remoteProbe,
+                  fetchImpl: remoteProbe ? fetchImpl : undefined,
+                }),
+              ),
             },
           ],
         }),
